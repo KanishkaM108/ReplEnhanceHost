@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Careers & Keys{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="card-grid">
+    <a href="{% url 'main:jobs_register' %}" class="card">
+      <img src="{% static 'images/dream-job.png' %}" alt="Find your dream job">
+    </a>
+    <a href="{% url 'main:properties' %}" class="card">
+      <img src="{% static 'images/dream-home.png' %}" alt="Find your dream home">
+    </a>
+  </div>
+</section>
+{% endblock %}

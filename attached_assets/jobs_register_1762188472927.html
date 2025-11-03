@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Candidate Registration{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 30px;">
+  <h1>Candidate Registration</h1>
+  <p>We’ll store your details, prep you for interviews, and refer you to companies.</p>
+</div>
+
+<form method="post" novalidate style="max-width: 600px; margin: 0 auto;">
+  {% csrf_token %}
+  <div class="form-grid" style="text-align: left;">
+    {{ form.as_p }}
+  </div>
+
+  <div class="terms" style="text-align: center; margin-top: 30px;">
+    <h3><strong>Terms & Conditions</strong></h3>
+    <ul style="display: inline-block; text-align: left;">
+      <li><strong>Registration fee:</strong> ₹2000 (collected after profile intake).</li>
+      <li><strong>Success fee:</strong> Equivalent to one month’s gross salary, payable upon successful placement, as a professional service contribution.</li>
+    </ul>
+  </div>
+
+  <div style="text-align: center; margin-top: 25px;">
+    <button type="submit" class="btn btn-primary" style="margin-right: 10px;">Submit</button>
+    <button type="reset" class="btn btn-secondary">Clear</button>
+  </div>
+</form>
+{% endblock %}
