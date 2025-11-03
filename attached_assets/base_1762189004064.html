@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Careers & Keys{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="{% url 'main:home' %}" class="logo-link">
+          <img src="{% static 'images/logo.png' %}" alt="Careers & Keys Logo" class="logo">
+          <span class="brand-name">Careers & Keys</span>
+        </a>
+      </div>
+
+      <div class="nav-links">
+        <a href="{% url 'main:home' %}">
+          <img src="{% static 'icons/home.svg' %}" class="nav-icon" alt="Home"> Home
+        </a>
+        <a href="{% url 'main:jobs_register' %}">
+          <img src="{% static 'icons/job.svg' %}" class="nav-icon" alt="Jobs"> Jobs
+        </a>
+        <a href="{% url 'main:properties' %}">
+          <img src="{% static 'icons/property.svg' %}" class="nav-icon" alt="Properties"> Properties
+        </a>
+        <a href="{% url 'main:admin_applicants' %}">
+          <img src="{% static 'icons/admin.svg' %}" class="nav-icon" alt="Admin"> Admin
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer>© 2025 Careers & Keys — Built with Django</footer>
+</body>
+</html>

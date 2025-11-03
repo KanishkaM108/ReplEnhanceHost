@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% block title %}Candidate Registration - Careers & Keys{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-content">
+    <h1 class="page-title">
+      <i class="fas fa-user-plus"></i>
+      Candidate Registration
+    </h1>
+    <p class="page-description">Join our network of professionals and let us help you land your dream job</p>
+  </div>
+</div>
+
+<div class="registration-container">
+  <div class="registration-benefits">
+    <h3><i class="fas fa-gift"></i> What We Offer</h3>
+    <ul class="benefits-list">
+      <li>
+        <i class="fas fa-check-double"></i>
+        <div>
+          <strong>Profile Management</strong>
+          <span>We'll maintain and optimize your professional profile</span>
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-double"></i>
+        <div>
+          <strong>Interview Preparation</strong>
+          <span>Mock interviews and expert coaching sessions</span>
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-double"></i>
+        <div>
+          <strong>Direct Referrals</strong>
+          <span>Get referred to top companies in your field</span>
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-check-double"></i>
+        <div>
+          <strong>Career Guidance</strong>
+          <span>One-on-one mentorship and career planning</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <form method="post" novalidate class="registration-form">
+    {% csrf_token %}
+    
+    <div class="form-section">
+      <h3 class="section-title">Personal Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.full_name.id_for_label }}">
+            <i class="fas fa-user"></i> Full Name *
+          </label>
+          {{ form.full_name }}
+          {% if form.full_name.errors %}
+            <span class="error-message">{{ form.full_name.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.email.id_for_label }}">
+            <i class="fas fa-envelope"></i> Email Address *
+          </label>
+          {{ form.email }}
+          {% if form.email.errors %}
+            <span class="error-message">{{ form.email.errors.0 }}</span>
+          {% endif %}
+        </div>
+        
+        <div class="form-group">
+          <label for="{{ form.phone.id_for_label }}">
+            <i class="fas fa-phone"></i> Phone Number *
+          </label>
+          {{ form.phone }}
+          {% if form.phone.errors %}
+            <span class="error-message">{{ form.phone.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3 class="section-title">Professional Details</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.experience_years.id_for_label }}">
+            <i class="fas fa-calendar-alt"></i> Years of Experience *
+          </label>
+          {{ form.experience_years }}
+          {% if form.experience_years.errors %}
+            <span class="error-message">{{ form.experience_years.errors.0 }}</span>
+          {% endif %}
+        </div>
+        
+        <div class="form-group">
+          <label for="{{ form.preferred_role.id_for_label }}">
+            <i class="fas fa-briefcase"></i> Preferred Role
+          </label>
+          {{ form.preferred_role }}
+          {% if form.preferred_role.errors %}
+            <span class="error-message">{{ form.preferred_role.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="{{ form.location.id_for_label }}">
+            <i class="fas fa-map-marker-alt"></i> Preferred Location
+          </label>
+          {{ form.location }}
+          {% if form.location.errors %}
+            <span class="error-message">{{ form.location.errors.0 }}</span>
+          {% endif %}
+        </div>
+        
+        <div class="form-group">
+          <label for="{{ form.expected_ctc.id_for_label }}">
+            <i class="fas fa-rupee-sign"></i> Expected CTC
+          </label>
+          {{ form.expected_ctc }}
+          {% if form.expected_ctc.errors %}
+            <span class="error-message">{{ form.expected_ctc.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="{{ form.skills.id_for_label }}">
+            <i class="fas fa-code"></i> Key Skills
+          </label>
+          {{ form.skills }}
+          {% if form.skills.errors %}
+            <span class="error-message">{{ form.skills.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group full-width">
+          <label for="{{ form.resume_url.id_for_label }}">
+            <i class="fas fa-file-pdf"></i> Resume URL
+          </label>
+          {{ form.resume_url }}
+          <small class="form-help">Upload your resume to Google Drive or Dropbox and share the link</small>
+          {% if form.resume_url.errors %}
+            <span class="error-message">{{ form.resume_url.errors.0 }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="terms-section">
+      <h3 class="section-title"><i class="fas fa-file-contract"></i> Terms & Conditions</h3>
+      <div class="terms-box">
+        <ul class="terms-list">
+          <li>
+            <strong>Registration Fee:</strong> ₹2,000 will be collected after your profile intake and initial consultation.
+          </li>
+          <li>
+            <strong>Success Fee:</strong> Equivalent to one month's gross salary, payable only upon successful job placement. This is a professional service contribution to cover our placement and mentorship efforts.
+          </li>
+          <li>
+            <strong>Commitment:</strong> We commit to providing you with at least 3 interview opportunities within 60 days of registration.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-paper-plane"></i> Submit Registration
+      </button>
+      <button type="reset" class="btn btn-secondary">
+        <i class="fas fa-redo"></i> Clear Form
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

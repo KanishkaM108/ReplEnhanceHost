@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block title %}Applicants Dashboard - Careers & Keys{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+  <div>
+    <h1 class="dashboard-title">
+      <i class="fas fa-users"></i>
+      Applicants Dashboard
+    </h1>
+    <p class="dashboard-subtitle">Manage and review all job applicants</p>
+  </div>
+  <div class="dashboard-actions">
+    <a href="/admin/" class="btn btn-outline">
+      <i class="fas fa-cog"></i> Admin Panel
+    </a>
+  </div>
+</div>
+
+<div class="stats-cards">
+  <div class="stat-card">
+    <div class="stat-card-icon blue">
+      <i class="fas fa-users"></i>
+    </div>
+    <div class="stat-card-content">
+      <div class="stat-card-value">{{ applicants|length }}</div>
+      <div class="stat-card-label">Total Applicants</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon green">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <div class="stat-card-content">
+      <div class="stat-card-value">{{ applicants|length }}</div>
+      <div class="stat-card-label">New This Month</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon orange">
+      <i class="fas fa-clock"></i>
+    </div>
+    <div class="stat-card-content">
+      <div class="stat-card-value">0</div>
+      <div class="stat-card-label">Pending Review</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-card-icon purple">
+      <i class="fas fa-briefcase"></i>
+    </div>
+    <div class="stat-card-content">
+      <div class="stat-card-value">0</div>
+      <div class="stat-card-label">Placed</div>
+    </div>
+  </div>
+</div>
+
+{% if applicants %}
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Experience</th>
+          <th>Preferred Role</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Registration Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for applicant in applicants %}
+          <tr>
+            <td>
+              <div class="applicant-name">
+                <div class="applicant-avatar">
+                  {{ applicant.full_name|slice:":1"|upper }}
+                </div>
+                <strong>{{ applicant.full_name }}</strong>
+              </div>
+            </td>
+            <td>
+              <div class="contact-info">
+                <div><i class="fas fa-envelope"></i> {{ applicant.email }}</div>
+                <div><i class="fas fa-phone"></i> {{ applicant.phone }}</div>
+              </div>
+            </td>
+            <td>
+              <span class="badge badge-info">
+                {{ applicant.experience_years }} years
+              </span>
+            </td>
+            <td>{{ applicant.preferred_role|default:"Not specified" }}</td>
+            <td>{{ applicant.location|default:"Any" }}</td>
+            <td>
+              {% if applicant.reg_payment_status == 'pending' %}
+                <span class="badge badge-warning">
+                  <i class="fas fa-clock"></i> Pending
+                </span>
+              {% elif applicant.reg_payment_status == 'paid' %}
+                <span class="badge badge-success">
+                  <i class="fas fa-check"></i> Paid
+                </span>
+              {% else %}
+                <span class="badge badge-secondary">
+                  {{ applicant.reg_payment_status }}
+                </span>
+              {% endif %}
+            </td>
+            <td>{{ applicant.created_at|date:"M d, Y H:i" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-inbox"></i>
+    </div>
+    <h2>No Applicants Yet</h2>
+    <p>New applicant registrations will appear here.</p>
+  </div>
+{% endif %}
+{% endblock %}

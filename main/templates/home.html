@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Welcome to Careers & Keys{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-content">
+    <h1 class="hero-title">Unlock Your Future</h1>
+    <p class="hero-subtitle">Find your dream career or your dream home with Careers & Keys</p>
+  </div>
+  
+  <div class="card-grid">
+    <a href="{% url 'main:jobs_register' %}" class="feature-card job-card">
+      <div class="card-icon">
+        <i class="fas fa-briefcase"></i>
+      </div>
+      <div class="card-content">
+        <h2>Find Your Dream Job</h2>
+        <p>Register with us for personalized job opportunities, interview preparation, and placement assistance</p>
+        <div class="card-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Interview Prep</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Job Referrals</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Career Guidance</span>
+          </div>
+        </div>
+        <div class="card-cta">
+          <span>Register Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+      <div class="card-overlay"></div>
+    </a>
+    
+    <a href="{% url 'main:properties' %}" class="feature-card property-card">
+      <div class="card-icon">
+        <i class="fas fa-home"></i>
+      </div>
+      <div class="card-content">
+        <h2>Find Your Dream Home</h2>
+        <p>Browse verified properties with flexible EMI options and transparent pricing</p>
+        <div class="card-features">
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Verified Listings</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Flexible EMI</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-check-circle"></i>
+            <span>Prime Locations</span>
+          </div>
+        </div>
+        <div class="card-cta">
+          <span>Browse Properties</span>
+          <i class="fas fa-arrow-right"></i>
+        </div>
+      </div>
+      <div class="card-overlay"></div>
+    </a>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-icon">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-number">500+</h3>
+        <p class="stat-label">Successful Placements</p>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <i class="fas fa-building"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-number">100+</h3>
+        <p class="stat-label">Properties Listed</p>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <i class="fas fa-handshake"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-number">50+</h3>
+        <p class="stat-label">Partner Companies</p>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-icon">
+        <i class="fas fa-star"></i>
+      </div>
+      <div class="stat-content">
+        <h3 class="stat-number">4.8/5</h3>
+        <p class="stat-label">Customer Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

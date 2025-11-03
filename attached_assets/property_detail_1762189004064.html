@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ property.title }}{% endblock %}
+{% block content %}
+<h1>{{ property.title }}</h1>
+<p>{{ property.city }} • {{ property.bedrooms }}BHK • {{ property.bathrooms }} Bath • {{ property.area_sqft }} sqft</p>
+<p>₹{{ property.price }}</p>
+<p>{{ property.description }}</p>
+<a href="{% url 'main:properties' %}">Back</a>
+{% endblock %}

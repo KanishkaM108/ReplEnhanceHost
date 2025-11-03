@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Registration Successful - Careers & Keys{% endblock %}
+
+{% block content %}
+<div class="success-page">
+  <div class="success-animation">
+    <div class="checkmark-circle">
+      <i class="fas fa-check"></i>
+    </div>
+  </div>
+  
+  <h1 class="success-title">Registration Successful!</h1>
+  <p class="success-message">Thank you for registering with Careers & Keys</p>
+  
+  <div class="next-steps">
+    <h3><i class="fas fa-route"></i> What Happens Next?</h3>
+    <div class="steps-timeline">
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Profile Review</h4>
+          <p>Our team will review your profile within 24-48 hours</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Initial Contact</h4>
+          <p>We'll reach out to schedule an intake call</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Interview Prep</h4>
+          <p>Get access to our preparation materials and mock interviews</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Job Referrals</h4>
+          <p>Start receiving matched job opportunities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="success-actions">
+    <a href="{% url 'main:home' %}" class="btn btn-primary">
+      <i class="fas fa-home"></i> Back to Home
+    </a>
+    <a href="{% url 'main:properties' %}" class="btn btn-outline">
+      <i class="fas fa-building"></i> Browse Properties
+    </a>
+  </div>
+</div>
+{% endblock %}
